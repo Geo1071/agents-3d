@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БУИП AI Agents — 3D Animation</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Courier New', monospace;
+background: #0a0e27;
+color: #fff;
+overflow: hidden;
+}
+canvas {
+display: block;
+width: 100%;
+height: 100vh;
+}
+.info {
+position: absolute;
+bottom: 20px;
+left: 20px;
+background: rgba(0,0,0,0.7);
+padding: 15px 20px;
+border-radius: 8px;
+border: 1px solid #667eea;
+max-width: 300px;
+font-size: 12px;
+line-height: 1.6;
+}
+.title {
+position: absolute;
+top: 20px;
+left: 20px;
+font-size: 24px;
+font-weight: bold;
+color: #667eea;
+}
+.agent-name {
+position: absolute;
+top: 20px;
+right: 20px;
+font-size: 18px;
+color: #764ba2;
+}
+</style>
+</head>
+<body>
+<div class="title">🎯 БУИП AI Agents</div>
+<div class="agent-name" id="agentName">Юля</div>
+<div class="info">
+<strong>Агенты вокруг Юли:</strong><br>
+• Lead Scout — поиск клиентов<br>
+• Installer AI — установка систем<br>
+• Sales Bot — холодные звонки<br>
+• Content AI — маркетинг контент
+</div>
+> BUIP:
+Отлично! Теперь загружаем файл.
+
+Открой: https://github.com/Geo1071/agents-3d
+
+Нажми: Add file → Create new file
+
+Назови файл: index.html
+
+Вставь весь этот код:
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БУИП AI Agents — 3D Animation</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Courier New', monospace;
+background: #0a0e27;
+color: #fff;
+overflow: hidden;
+}
+canvas {
+display: block;
+width: 100%;
+height: 100vh;
+}
+.info {
+position: absolute;
+bottom: 20px;
+left: 20px;
+background: rgba(0,0,0,0.7);
+padding: 15px 20px;
+border-radius: 8px;
+border: 1px solid #667eea;
+max-width: 300px;
+font-size: 12px;
+line-height: 1.6;
+}
+.title {
+position: absolute;
+top: 20px;
+left: 20px;
+font-size: 24px;
+font-weight: bold;
+color: #667eea;
+}
+.agent-name {
+position: absolute;
+top: 20px;
+right: 20px;
+font-size: 18px;
+color: #764ba2;
+}
+</style>
+</head>
+<body>
+<div class="title">🎯 БУИП AI Agents</div>
+<div class="agent-name" id="agentName">Юля</div>
+<div class="info">
+<strong>Агенты вокруг Юли:</strong><br>
+• Lead Scout — поиск клиентов<br>
+• Installer AI — установка систем<br>
+• Sales Bot — холодные звонки<br>
+• Content AI — маркетинг контент
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0e27);
+    
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 15;
+    
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const light = new THREE.DirectionalLight(0xffffff, 1);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+    
+    const ambientLight = new THREE.AmbientLight(0x404040, 2);
+    scene.add(ambientLight);
+
+    const juliaGeom = new THREE.BoxGeometry(2, 2, 2);
+    const juliaMat = new THREE.MeshPhongMaterial({ color: 0x667eea });
+    const julia = new THREE.Mesh(juliaGeom, juliaMat);
+    julia.position.set(0, 0, 0);
+    scene.add(julia);
+
+    const agents = [
+        { name: 'Lead Scout', color: 0x764ba2, angle: 0 },
+        { name: 'Installer AI', color: 0x00d4ff, angle: Math.PI / 2 },
+        { name: 'Sales Bot', color: 0xff6b6b, angle: Math.PI },
+        { name: 'Content AI', color: 0x4ecca3, angle: 3 * Math.PI / 2 }
+    ];
+
+    const agentMeshes = [];
+    agents.forEach((agent, i) => {
+        const geom = new THREE.SphereGeometry(1, 32, 32);
+        const mat = new THREE.MeshPhongMaterial({ color: agent.color });
+        const mesh = new THREE.Mesh(geom, mat);
+        mesh.userData = agent;
+        agentMeshes.push(mesh);
+        scene.add(mesh);
+    });
+
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x667eea, opacity: 0.3, transparent: true });
+
+> BUIP:
+    agentMeshes.forEach((agent) => {
+        const points = [julia.position, agent.position];
+        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const line = new THREE.Line(geometry, lineMat);
+        scene.add(line);
+    });
+
+    let time = 0;function animate() {
+        requestAnimationFrame(animate);
+        
+        time += 0.01;
+        
+        julia.rotation.x += 0.005;
+        julia.rotation.y += 0.005;
+        julia.scale.set(1 + Math.sin(time) * 0.1, 1 + Math.sin(time) * 0.1, 1 + Math.sin(time) * 0.1);
+
+        agentMeshes.forEach((agent, i) => {
+            const radius = 8;
+            const angle = agents[i].angle + time;
+            agent.position.x = Math.cos(angle) * radius;
+            agent.position.y = Math.sin(angle) * radius * 0.5;
+            agent.position.z = Math.sin(angle) * radius;
+            
+            agent.rotation.x += 0.01;
+            agent.rotation.y += 0.01;
+        });
+
+        scene.children.forEach(child => {
+            if (child instanceof THREE.Line) {
+                scene.remove(child);
+            }
+        });
+        
+        agentMeshes.forEach((agent) => {
+            const points = [julia.position, agent.position];
+            const geometry = new THREE.BufferGeometry().setFromPoints(points);
+            const line = new THREE.Line(geometry, lineMat);
+            scene.add(line);
+        });
+
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+</script>
+
+</body>
+</html>
+
+Нажми: Commit new file
+
+Потом Settings → Pages:
+
+• Branch: main
+• Folder: / (root)
+• Save
+
+Через 2 минуты откроется:
+
+🔗 https://Geo1071.github.io/agents-3d
+
+Загружаешь? 👇
